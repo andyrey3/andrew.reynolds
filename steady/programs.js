@@ -59,9 +59,9 @@ window.STEADY_PROGRAMS = [
     ],
   },
   {
-    id: 'resilience', tag: 'Resilience', emoji: '🌱', color: '#3fae5a',
-    title: 'Build emotional resilience',
-    blurb: 'Handle big feelings and bounce back from rough days.',
+    id: 'emotions', tag: 'Emotional balance', emoji: '💗', color: '#d9488f',
+    title: 'Steady your emotions',
+    blurb: 'Catch big feelings early and bounce back from rough days.',
     steps: [
       ['Pause before reacting', 'A short pause gives the thinking brain time to catch up with the feeling.', 'Next time you feel a surge, take three slow breaths before you respond.'],
       ['Name it to tame it', 'Labeling an emotion can take some heat out of it.', 'Write down one strong feeling you had today and what set it off.'],
@@ -73,7 +73,7 @@ window.STEADY_PROGRAMS = [
     ],
   },
   {
-    id: 'time', tag: 'Time awareness', emoji: '⏳', color: '#f5a524',
+    id: 'time', tag: 'Time awareness', emoji: '⏳', color: '#5b6ee1',
     title: 'Get a feel for time',
     blurb: 'Make time visible so it stops slipping away.',
     steps: [
@@ -84,6 +84,48 @@ window.STEADY_PROGRAMS = [
       ['Batch small stuff', 'Many tiny tasks scattered through the day break focus.', 'Group your quick tasks (emails, calls) into one 20-minute block.'],
       ['Plan the week', 'A glance at the week ahead stops surprises.', 'Spend 10 minutes listing this week\'s deadlines and events.'],
       ['Look back', 'Seeing where time actually went is eye-opening.', 'Review today: what took longer than expected, and why?'],
+    ],
+  },
+  {
+    id: 'rejection', tag: 'Rejection resilience', emoji: '🛡️', color: '#e8930c',
+    title: 'Handle rejection without the spiral',
+    blurb: 'Keep a "no" from turning into a verdict on your worth.',
+    steps: [
+      ['Notice the sting', 'Rejection can hit hard and fast. Spotting it early gives you a choice in how you respond.', 'Next time a message, look or "no" stings, pause and say to yourself "that stung".'],
+      ['Facts vs. story', 'The facts are usually small ("they said no"). The story is big ("nobody likes me").', 'Write down one recent rejection: the facts in one line, then the story you told yourself.'],
+      ['Other explanations', 'People say no for reasons that have nothing to do with you: time, money, mood.', 'For that same moment, list three explanations that aren\'t about you.'],
+      ['Wait before replying', 'Replying while it still burns usually makes things worse.', 'Wait 20 minutes before responding to anything that stings today.'],
+      ['Ask, don\'t assume', 'A short, calm question often clears up a "rejection" that wasn\'t one.', 'If something felt cold, send a simple check-in like "all good with us?"'],
+      ['Spread your bets', 'One invitation or one person carrying all your hopes makes every "no" huge.', 'Reach out to two different people this week instead of waiting on one.'],
+      ['Your worth list', 'Your value doesn\'t go up and down with each yes or no.', 'Write five things people appreciate about you and keep the note handy.'],
+    ],
+  },
+  {
+    id: 'selftrust', tag: 'Self-trust', emoji: '🤝', color: '#3fae5a',
+    title: 'Rebuild trust in yourself',
+    blurb: 'Make small promises, keep them, and quiet the shame.',
+    steps: [
+      ['Tiny promise', 'Trust comes back from promises kept, so start with ones too small to break.', 'Promise yourself one tiny thing today (like drinking a glass of water at noon) and do it.'],
+      ['Catch the shame voice', 'Shame says "I am bad". Guilt says "I did something I want to fix". Only guilt helps.', 'Notice one harsh thought about yourself today and rewrite it as "I did…, next time I\'ll…".'],
+      ['Talk like a friend', 'You\'d never speak to a friend the way you speak to yourself after a slip.', 'Next time you mess up, say what you\'d tell a friend in the same spot.'],
+      ['Count the kept ones', 'ADHD brains forget wins fast. Writing them down makes them stick.', 'Write down every promise to yourself you kept this week, however small.'],
+      ['Repair, don\'t ruminate', 'Fixing a slip quickly beats replaying it for days.', 'Pick one thing you\'ve been beating yourself up about and take one small repair step.'],
+      ['Set a realistic bar', 'Perfectionism sets you up to break promises.', 'Turn one "every day" goal into a "3 days a week" goal.'],
+      ['Promise for next week', 'With a few wins behind you, stretch a little.', 'Make one slightly bigger promise for next week and schedule when you\'ll do it.'],
+    ],
+  },
+  {
+    id: 'chores', tag: 'Household chores', emoji: '🧺', color: '#8b6b4a',
+    title: 'Keep up with the house',
+    blurb: 'Chores in small, low-pressure bursts so they stop piling up.',
+    steps: [
+      ['The 10-minute tidy', 'A timer turns a never-ending job into one with a finish line.', 'Set a 10-minute timer and tidy one room. Stop when it rings.'],
+      ['Homes for things', 'Clutter piles up when things don\'t have a place to go.', 'Pick one item that is always lying around and give it a home.'],
+      ['Launch pad', 'Keys, wallet and bag in one spot saves the morning scramble.', 'Set up a bowl or hook by the door for the things you always need.'],
+      ['Pair it up', 'Chores are easier alongside something you enjoy.', 'Do the dishes or laundry while listening to a podcast or music.'],
+      ['Chore menu', 'Picking from a short list beats deciding from scratch.', 'Write a list of five 5-minute chores to grab when you have spare energy.'],
+      ['Reset before bed', 'A quick evening reset makes mornings calmer.', 'Spend 5 minutes before bed putting things back where they go.'],
+      ['Weekly rhythm', 'Giving chores a day means you don\'t have to remember them.', 'Assign laundry, trash and a deeper clean to set days of the week.'],
     ],
   },
 ];

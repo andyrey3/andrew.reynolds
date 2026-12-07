@@ -1,6 +1,6 @@
 // Caches the app shell so it opens offline. Your tasks and progress live in
 // localStorage on the device and is never touched by the service worker.
-const CACHE = 'steady-v1';
+const CACHE = 'steady-v2';
 const ASSETS = [
   './',
   './index.html',
