@@ -5,14 +5,14 @@ First run downloads the voice model (~330 MB, from the sherpa-onnx GitHub releas
 (override with BLOCKY_MODELS). Words missing from the voice dictionary would be skipped silently, so they are
 checked first: plurals are added automatically, anything else stops the run with a list to put in story.json "lexicon".
 
-Delivery: each line's "beat" sets how it is read. There is a 0.5 s break between the stakes and the big question.
+Delivery: each line's "beat" sets how it is read. There is a 0.8 s break between the stakes and the big question.
 The head fake is read energized and excited: "fake-setup" gets the "excited" delivery, then a dramatic pause (0.8 s),
 then "fake-snap" gets the bigger "hype" delivery. Other lines are 0.22 s apart. A line can override with "delivery"
 (normal | excited | hype, or a dict of the DELIVERY fields) and "pause" (silence before it, seconds).
 Excited/hype raise the pitch and widen its swing with Praat's PSOLA (praat-parselmouth), read a bit faster, and push
 the level and brightness, so it sounds like the same narrator getting hyped.
 """
-import json, os, re, subprocess, sys, tarfile, urllib.request
+import json, math, os, re, subprocess, sys, tarfile, urllib.request
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.environ.get("BLOCKY_MODELS", os.path.expanduser("~/.cache/blocky-shorts"))
@@ -22,12 +22,13 @@ URL = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/{MODE
 VOICES = ("af_alloy,af_aoede,af_bella,af_heart,af_jessica,af_kore,af_nicole,af_nova,af_river,af_sarah,af_sky,am_adam,am_echo,am_eric,"
           "am_fenrir,am_liam,am_michael,am_onyx,am_puck,am_santa,bf_alice,bf_emma,bf_isabella,bf_lily,bm_daniel,bm_fable,bm_george,bm_lewis").split(",")
 START, GAP = 0.15, 0.22
+TAIL, MAX = 1.2, 179.0  # the video ends TAIL s after the last word; Shorts must stay under 3 minutes
 # speed: x voice speed | semis: pitch up (semitones) | swing: x pitch range | push: louder (dB) | bright: treble lift
 DELIVERY = {"normal":  dict(speed=1.0, semis=0, swing=1.0, push=0, bright=0),
             "excited": dict(speed=1.1, semis=2, swing=1.5, push=2.5, bright=0.3),
             "hype":    dict(speed=1.14, semis=3, swing=1.8, push=4, bright=0.45)}
 BEATS = {"fake-setup": {"delivery": "excited"}, "fake-snap": {"delivery": "hype", "pause": 0.8}}
-BREAKS = {frozenset(("stakes", "question")): 0.5}  # the pause between these two beats, in either order
+BREAKS = {frozenset(("stakes", "question")): 0.8}  # the pause between these two beats, in either order
 
 def delivery(ln, prev=None):
     brk = BREAKS.get(frozenset(((prev or {}).get("beat"), ln.get("beat"))))
@@ -71,7 +72,7 @@ def ensure():
 def main():
     story = json.load(open(os.path.join(HERE, "story.json"), encoding="utf-8"))
     voice, speed = story.get("voice", {}).get("name", "am_adam"), story.get("voice", {}).get("speed", 1.08)
-    total = story.get("total", 10)
+    total = story.get("total", "auto")  # "auto": the length follows the script. Never cut words to hit a length.
     D = ensure()
     import numpy as np, soundfile as sf, sherpa_onnx as so
     os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
@@ -118,11 +119,13 @@ def main():
                       "words": [{"w": show[k], "t": round(t + edges[k], 3)} for k in range(len(say))]})
         out.append(a); t += d
     end = t
+    if total == "auto": total = round(min(MAX, math.ceil((end + TAIL) * 30) / 30), 3)
     y = np.concatenate(out); y = np.pad(y, (0, max(0, int(total * sr) - len(y))))[: int(total * sr)]
     sf.write(os.path.join(HERE, "build/vo.wav"), y / np.abs(y).max() * 0.89, sr)
     json.dump({"total": total, "lines": lines}, open(os.path.join(HERE, "build/timings.json"), "w"), indent=1)
     for l in lines: print(f'{l["start"]:5.2f}-{l["end"]:5.2f}  {l["delivery"]:8s} {" ".join(x["w"] for x in l["words"])}')
-    print(f"narration ends at {end:.2f}s of {total}s" + ("  <-- TOO LONG: shorten the lines or raise voice speed" if end > total - 0.4 else ""))
+    print(f"narration ends at {end:.2f}s, video is {total:.2f}s" + ("  <-- OVER 3 MINUTES: Shorts must stay under 3:00" if end + TAIL > MAX else
+          "  <-- the narration runs past the fixed \"total\": raise it or use \"auto\"" if end > total - 0.4 else ""))
 
 if __name__ == "__main__":
     main()

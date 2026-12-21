@@ -1,11 +1,11 @@
 ---
 name: make-blocky-video
-description: Make a 10-second vertical short in the Blocky Shorts style. Everything is built from boxes in low-poly 3D (Three.js) with a pastel sky, checkered grass and soft shadows. The script always follows four steps (the stakes, the big question, the head fake read energized with a dramatic pause before the snap, the re-hook) over five shots, with karaoke captions, slammed-in stamp labels, an offline narrator and generated music and SFX. It is all made in code and renders in about 2 minutes. Use when the user says "use the blocky plugin", "use this plugin to make a video", "make a blocky video", "another video like the chickens/pigeons one", "in my blocky style", or asks for a low-poly box-style short, reel or TikTok.
+description: Make a vertical short in the Blocky Shorts style. Everything is built from boxes in low-poly 3D (Three.js) with a pastel sky, checkered grass and soft shadows. The script always follows four steps (the stakes, the big question, the head fake read energized with a dramatic pause before the snap, the re-hook) over five shots, with karaoke captions, slammed-in stamp labels, an offline narrator and generated music and SFX. It is all made in code; the length follows the script (never over 3 minutes). Use when the user says "use the blocky plugin", "use this plugin to make a video", "make a blocky video", "another video like the chickens/pigeons one", "in my blocky style", or asks for a low-poly box-style short, reel or TikTok.
 ---
 
 # Make a Blocky Shorts video
 
-You make 10-second 9:16 shorts (720×1280, 30 fps) in one fixed look and one fixed script formula (four steps).
+You make 9:16 shorts (720×1280, 30 fps) in one fixed look and one fixed script formula (four steps).
 The user is usually not a developer. Do the technical work yourself and keep explanations short.
 
 Before writing anything, look at `reference/style-sheet.jpg` (one frame per shot of the example) and
@@ -23,14 +23,15 @@ Before writing anything, look at `reference/style-sheet.jpg` (one frame per shot
 
 ## 2. Write the script (`story.json`) with the four steps
 
-Every script follows four steps, in this order, across five narration lines (one per shot). Aim for 20–28 words in total.
-The voice must end by 9.6 s: narrate.py prints the end time and flags it if the script is too long.
+Every script follows four steps, in this order, across five narration lines (one per shot), about 22–30 words.
+**Never shorten the script to hit a length.** The video length follows the narration: it ends 1.2 s after the last word
+(`total: "auto"`). The user's Shorts can run up to just under 3 minutes; narrate.py warns only past 2:59.
 
 | Shot | Step (`beat`) | What the line does | Example (pigeons) | On screen | Camera recipe (`SHOTS` in scene.js) |
 |---|---|---|---|---|---|
 | 1 | **The stakes** (`stakes`) | What the hero stands to lose. Specific and personal (years, money, love) | "He saved five years for this car." | **Title card** in 3 lines (blue / white / pink) asking the matchup ("HIS NEW CAR / VS / 100 PIGEONS?"), no captions. Hero proud or shouting | Low angle, hero in lower 2/3: cam (0.25,1.3,7.8)→(0.1,1.5,6.4), look (0,3.5,0), fov 50 |
-| – | **Break** (automatic) | 0.5 s of quiet after the stakes so they land before the question. The music keeps playing | | The title card holds, then a whoosh into the cut | |
-| 2 | **The big question** (`question`) | The question the viewer now has to see answered: "What happens when…?", "Can one…?" Put the big number in it | "What happens when a hundred pigeons poop on it?" | **Pink stamp** ("100 vs 1") on the number word. The threat arrives | Ground-level dolly, the threat charging the lens: cam (0,1.05,12.5)→(0,1.2,10.4), look (0,1.9,30), fov 56, light from the camera side |
+| – | **Break** (automatic) | 0.8 s of quiet after the stakes so they land before the question. The music keeps playing | | The title card holds, then a whoosh into the cut | |
+| 2 | **The big question** (`question`) | The question the viewer now has to see answered: "What happens when…?", "Can one…?" Put the big number in it | "What if a hundred pigeons poop on it?" | **Pink stamp** ("100 vs 1") on the number word. The threat arrives | Ground-level dolly, the threat charging the lens: cam (0,1.05,12.5)→(0,1.2,10.4), look (0,1.9,30), fov 56, light from the camera side |
 | 3 | **The head fake: setup** (`fake-setup`) | The obvious, sensible move, so the viewer thinks they know what comes next | "He calmly grabs a sponge." | **Red stamp** naming the fake plan ("STAY CALM"). Face close-up acting it out, then the eyes snap open in the pause | Face close-up pushing in: cam (0.25,3.2,3.5)→(0.05,3.15,2.4), look (0,2.88,0) |
 | – | **Dramatic pause** (automatic) | 0.8 s of silence. The music drops away, then a whoosh into the cut | | Hold on the face: this is where the expression flips | |
 | 4 | **The head fake: snap** (`fake-snap`) | The twist that breaks the expectation. 2–4 words: a reversal word, then the twist ("Nope. The AK.", "Nah. Popcorn.") | "Nope. The AK." | **Green pill** naming the twist object. Put a `hit` sfx on `{cut: 3}` | Over-the-shoulder action toward the threat: cam (1.9,3.7,-4.7)→(2.3,4.0,-5.5), look (0,1.7,8), fov 56 |
@@ -38,8 +39,8 @@ The voice must end by 9.6 s: narrate.py prints the end time and flags it if the 
 
 Cuts land 0.1 s before each narration line, automatically.
 
-**Pacing:** lines are normally 0.22 s apart. There is a **0.5 s break between the stakes and the big question** and a
-**0.8 s dramatic pause inside the head fake**. Both come from the `beat` labels, and both use up time, so keep the words tight.
+**Pacing:** lines are normally 0.22 s apart. There are two **0.8 s pauses**: a break between the stakes and the big question, and the dramatic pause inside the
+head fake. Both come from the `beat` labels. Keep them at 0.8 s and let the video run longer instead.
 
 **The head fake has to sound energized and excited.** That is automatic from the `beat` labels. The setup is read
 **excited**: 2 semitones higher, a 1.5× wider pitch swing, 10% faster, 2.5 dB louder and brighter. Then comes the
@@ -49,13 +50,12 @@ Write the setup with energy too ("He grabs a sponge like a pro!" style rather th
 0.6 s or longer, and act the beat in the scene: hold the setup pose through the pause and flip the face near its end.
 
 `story.json` fields:
-- `slug`: output file name. `total`: 10.
+- `slug`: output file name. `total`: `"auto"` (the length follows the narration) or a fixed number of seconds.
 - `lines[]`: `beat` (stakes | question | fake-setup | fake-snap | rehook), `say` (what the voice reads; numbers as words)
   and `show` (caption text, CAPS). `say` and `show` need the **same word count**, e.g. say "one" with show "1", but say
   "a hundred" (two words) needs show "A HUNDRED" (also two words).
   Optional per line: `delivery` (normal | excited | hype, or a dict of the `DELIVERY` fields in narrate.py) and `pause`
-  (seconds of silence before the line), to override what the beat sets (e.g. `"pause": 0.4` on the question line to
-  shorten the stakes break when a script is too long).
+  (seconds of silence before the line), to override what the beat sets (only when the user asks for different timing).
 - `lexicon`: phonemes for words the voice doesn't know. narrate.py adds plurals by itself and stops with a list for
   anything else. Copy phonemes from a similar word in the model's `lexicon-us-en.txt` (e.g. "AK": `ˈ A k ˈ A`).
 - `title[]`: three lines `{text, color, word}`. `word` = the index of the line-1 word that pops it in. Keep each line
@@ -108,7 +108,7 @@ Style rules for everything you build:
 ```bash
 npm run voice    # build/vo.wav + build/timings.json (~5 s after the first run)
 npm run stills   # build/still_<frame>.jpg: the middle of each shot + the end of the head-fake pause (~10 s)
-npm run render   # build/frames.mp4: 300 frames (~75-95 s)
+npm run render   # build/frames.mp4: 30 frames per second of video (about 8 s of rendering per second)
 npm run mix      # out/<slug>.mp4 (~4 s)
 ```
 

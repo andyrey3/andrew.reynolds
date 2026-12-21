@@ -1,7 +1,7 @@
 {
   "name": "blocky-shorts-studio",
-  "version": "0.3.0",
-  "description": "Make 10-second vertical shorts in a blocky low-poly 3D style: box-built characters, pastel sky, a four-step script (the stakes, a break, the big question, an energized head fake with a dramatic pause, the re-hook) over five shots, karaoke captions, stamp labels, offline voice, and music and SFX generated in code. Renders in about 2 minutes on CPU.",
+  "version": "0.4.0",
+  "description": "Make vertical shorts in a blocky low-poly 3D style: box-built characters, pastel sky, a four-step script (the stakes, a break, the big question, an energized head fake with a dramatic pause, the re-hook) over five shots, karaoke captions, stamp labels, offline voice, and music and SFX generated in code. The length follows the script, never over 3 minutes.",
   "author": {
     "name": "Blocky Shorts Studio"
   },

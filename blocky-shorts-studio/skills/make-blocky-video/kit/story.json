@@ -1,11 +1,11 @@
 {
   "slug": "farmer-vs-chickens",
-  "total": 10,
+  "total": "auto",
   "voice": { "name": "am_adam", "speed": 1.08 },
   "lexicon": { "chickens": "ʧ ˈ ɪ k ə n z", "geegee": "ʤ ˈ i ʤ ˈ i" },
   "lines": [
     { "beat": "question", "say": "Can one farmer stop a hundred angry chickens?", "show": "CAN 1 FARMER STOP A HUNDRED ANGRY CHICKENS?" },
-    { "beat": "stakes", "say": "They want revenge for every egg.", "show": "THEY WANT REVENGE FOR EVERY EGG." },
+    { "beat": "stakes", "say": "They want revenge for every egg he ever took.", "show": "THEY WANT REVENGE FOR EVERY EGG HE EVER TOOK." },
     { "beat": "fake-setup", "say": "So he grabs his secret weapon.", "show": "SO HE GRABS HIS SECRET WEAPON." },
     { "beat": "fake-snap", "say": "One bucket of corn.", "show": "ONE BUCKET OF CORN." },
     { "beat": "payoff", "say": "Geegee. Easy.", "show": "GG. EZ." }
