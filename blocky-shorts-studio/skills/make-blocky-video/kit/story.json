@@ -4,11 +4,11 @@
   "voice": { "name": "am_adam", "speed": 1.08 },
   "lexicon": { "chickens": "ʧ ˈ ɪ k ə n z", "geegee": "ʤ ˈ i ʤ ˈ i" },
   "lines": [
-    { "say": "Can one farmer stop a hundred angry chickens?", "show": "CAN 1 FARMER STOP A HUNDRED ANGRY CHICKENS?" },
-    { "say": "They want revenge for every egg he ever took.", "show": "THEY WANT REVENGE FOR EVERY EGG HE EVER TOOK." },
-    { "say": "So he grabs his secret weapon.", "show": "SO HE GRABS HIS SECRET WEAPON." },
-    { "say": "One bucket of corn.", "show": "ONE BUCKET OF CORN." },
-    { "say": "Geegee. Easy.", "show": "GG. EZ." }
+    { "beat": "question", "say": "Can one farmer stop a hundred angry chickens?", "show": "CAN 1 FARMER STOP A HUNDRED ANGRY CHICKENS?" },
+    { "beat": "stakes", "say": "They want revenge for every egg he took.", "show": "THEY WANT REVENGE FOR EVERY EGG HE TOOK." },
+    { "beat": "fake-setup", "say": "So he grabs his secret weapon.", "show": "SO HE GRABS HIS SECRET WEAPON." },
+    { "beat": "fake-snap", "say": "One bucket of corn.", "show": "ONE BUCKET OF CORN." },
+    { "beat": "payoff", "say": "Geegee. Easy.", "show": "GG. EZ." }
   ],
   "title": [
     { "text": "CAN 1 FARMER", "color": "#5ec4ff", "word": 0 },

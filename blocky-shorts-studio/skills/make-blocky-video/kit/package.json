@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "voice": "python3 audio/narrate.py",
-    "stills": "node render.mjs --stills 40,120,185,250,290",
+    "stills": "node render.mjs --stills auto",
     "render": "node render.mjs",
     "mix": "python3 audio/mix.py",
     "build": "npm run voice && npm run render && npm run mix"

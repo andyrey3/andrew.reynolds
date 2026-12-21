@@ -8,31 +8,29 @@
   "lexicon": {
     "ak": "ˈ A k ˈ A"
   },
-  "beats": [
-    "the stakes",
-    "the big question",
-    "the head fake (setup)",
-    "the head fake (snap)",
-    "the re-hook"
-  ],
   "lines": [
     {
+      "beat": "stakes",
       "say": "He saved five years for this car.",
       "show": "HE SAVED 5 YEARS FOR THIS CAR."
     },
     {
+      "beat": "question",
       "say": "What happens when a hundred pigeons poop on it?",
       "show": "WHAT HAPPENS WHEN A HUNDRED PIGEONS POOP ON IT?"
     },
     {
+      "beat": "fake-setup",
       "say": "He calmly grabs a sponge.",
       "show": "HE CALMLY GRABS A SPONGE."
     },
     {
+      "beat": "fake-snap",
       "say": "Nope. The AK.",
       "show": "NOPE. THE AK."
     },
     {
+      "beat": "rehook",
       "say": "But they called for backup.",
       "show": "BUT THEY CALLED FOR BACKUP."
     }

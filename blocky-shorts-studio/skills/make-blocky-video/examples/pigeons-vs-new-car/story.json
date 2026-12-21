@@ -1,0 +1,230 @@
+{
+  "slug": "pigeons-vs-new-car",
+  "total": 10,
+  "voice": {
+    "name": "am_adam",
+    "speed": 1.08
+  },
+  "lexicon": {
+    "ak": "ˈ A k ˈ A"
+  },
+  "lines": [
+    {
+      "beat": "stakes",
+      "say": "He saved five years for this car.",
+      "show": "HE SAVED 5 YEARS FOR THIS CAR."
+    },
+    {
+      "beat": "question",
+      "say": "What happens when a hundred pigeons poop on it?",
+      "show": "WHAT HAPPENS WHEN A HUNDRED PIGEONS POOP ON IT?"
+    },
+    {
+      "beat": "fake-setup",
+      "say": "He calmly grabs a sponge.",
+      "show": "HE CALMLY GRABS A SPONGE."
+    },
+    {
+      "beat": "fake-snap",
+      "say": "Nope. The AK.",
+      "show": "NOPE. THE AK."
+    },
+    {
+      "beat": "rehook",
+      "say": "But they called for backup.",
+      "show": "BUT THEY CALLED FOR BACKUP."
+    }
+  ],
+  "title": [
+    {
+      "text": "HIS NEW CAR",
+      "color": "#5ec4ff",
+      "word": 0
+    },
+    {
+      "text": "VS",
+      "color": "#ffffff",
+      "word": 3
+    },
+    {
+      "text": "100 PIGEONS?",
+      "color": "#ff8fca",
+      "word": 5
+    }
+  ],
+  "stamps": [
+    {
+      "shot": 2,
+      "text": "100 vs 1",
+      "kind": "pink",
+      "line": 1,
+      "word": 5,
+      "top": 250,
+      "tilt": -7
+    },
+    {
+      "shot": 3,
+      "text": "STAY CALM",
+      "kind": "red",
+      "line": 2,
+      "word": 1,
+      "top": 150,
+      "tilt": 6
+    },
+    {
+      "shot": 4,
+      "text": "AK-47",
+      "kind": "pill",
+      "line": 3,
+      "word": 2,
+      "top": 140,
+      "tilt": 0
+    },
+    {
+      "shot": 5,
+      "text": "PART 2?",
+      "kind": "red",
+      "line": 4,
+      "word": 4,
+      "plus": 0.1,
+      "top": 160,
+      "tilt": -6
+    }
+  ],
+  "stars": null,
+  "music": {
+    "bpm": 112,
+    "key": "C",
+    "db": -21,
+    "seed": 7
+  },
+  "sfx": [
+    {
+      "name": "ding",
+      "at": {
+        "line": 0,
+        "word": 5
+      },
+      "pitch": 2.0,
+      "gain": -20
+    },
+    {
+      "name": "flap",
+      "at": {
+        "cut": 1,
+        "plus": -0.4
+      },
+      "dur": 1.8,
+      "gain": -13
+    },
+    {
+      "name": "coo",
+      "at": {
+        "cut": 1,
+        "plus": -0.2
+      },
+      "count": 9,
+      "spread": 2.2,
+      "pitch": 0.9,
+      "jitter": 0.4,
+      "gain": -19
+    },
+    {
+      "name": "splat",
+      "at": {
+        "cut": 1,
+        "plus": 0.7
+      },
+      "count": 14,
+      "spread": 3.4,
+      "pitch": 0.9,
+      "jitter": 0.4,
+      "gain": -15,
+      "gainJitter": 4
+    },
+    {
+      "name": "splat",
+      "at": {
+        "line": 2,
+        "word": 4,
+        "plus": -0.15
+      },
+      "pitch": 0.75,
+      "gain": -6
+    },
+    {
+      "name": "hit",
+      "at": {
+        "cut": 3
+      },
+      "pitch": 0.6,
+      "gain": -8
+    },
+    {
+      "name": "bang",
+      "at": {
+        "line": 3,
+        "word": 1
+      },
+      "count": 10,
+      "step": 0.09,
+      "jitter": 0.15,
+      "gain": -6
+    },
+    {
+      "name": "pop",
+      "at": {
+        "line": 3,
+        "word": 1,
+        "plus": 0.12
+      },
+      "count": 16,
+      "spread": 1.0,
+      "pitch": 0.6,
+      "jitter": 0.8,
+      "gain": -17
+    },
+    {
+      "name": "tick",
+      "at": {
+        "line": 3,
+        "word": 1,
+        "plus": 0.45
+      },
+      "count": 10,
+      "spread": 1.0,
+      "pitch": 2.2,
+      "jitter": 0.6,
+      "gain": -21
+    },
+    {
+      "name": "rumble",
+      "at": {
+        "line": 4,
+        "word": 2
+      },
+      "dur": 2.0,
+      "gain": -12
+    },
+    {
+      "name": "hit",
+      "at": {
+        "line": 4,
+        "word": 4
+      },
+      "pitch": 0.5,
+      "gain": -8
+    },
+    {
+      "name": "coo",
+      "at": {
+        "line": 4,
+        "word": 4,
+        "plus": 0.15
+      },
+      "pitch": 0.35,
+      "dur": 0.9,
+      "gain": -5
+    }
+  ]
+}

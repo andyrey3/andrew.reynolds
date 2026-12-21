@@ -1,6 +1,7 @@
 // Render the clip frame by frame in headless Chromium and pipe the frames into ffmpeg.
 //   node render.mjs                    -> build/frames.mp4 (silent, 720x1280, 30 fps)
 //   node render.mjs --stills 0,90,180  -> build/still_<frame>.jpg for checking
+//   node render.mjs --stills auto      -> the middle of each shot, plus the end of the head-fake pause
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'node:http';
@@ -30,7 +31,16 @@ fs.mkdirSync(path.join(root, 'build'), { recursive: true });
 
 const si = process.argv.indexOf('--stills');
 if (si > 0) {
-  for (const f of process.argv[si + 1].split(',').map(Number)) {
+  let list = process.argv[si + 1].split(',').map(Number);
+  if (process.argv[si + 1] === 'auto') {
+    const T = JSON.parse(fs.readFileSync(path.join(root, 'build/timings.json'), 'utf8')), L = T.lines;
+    const cut = [0, ...L.slice(1).map(l => l.start - 0.1), T.total];
+    list = cut.slice(0, -1).map((c, i) => Math.round((c + cut[i + 1]) / 2 * 30));
+    const k = L.findIndex(l => l.beat === 'fake-snap');
+    if (k > 0) list.splice(k, 0, Math.round((cut[k] - 0.12) * 30));
+  }
+  console.log('stills: ' + list.join(','));
+  for (const f of list) {
     await page.evaluate(f => window.seek(f), f);
     await stage.screenshot({ path: path.join(root, `build/still_${f}.jpg`), type: 'jpeg', quality: 90 });
   }

@@ -10,6 +10,10 @@ Effects (all stereo, 48 kHz, peak-normalised; call LIB[name](pitch=..., seed=...
   cluck   chicken cluck (pitch ~0.8-1.5); a crowd = many clucks spread over time
   rumble  low stampede / engine bed (use dur)
   boing   cartoon spring: jumps, bounces, pratfalls
+  bang    gunshot / cannon crack (a burst = count with a fixed "step"); pitch < 1 = bigger
+  splat   wet splat: things hitting, landing, getting messy
+  coo     pigeon / bird coo (pitch 0.35 = giant boss bird); a flock = many coos spread over time
+  flap    wing flapping bed (use dur)
 """
 import numpy as np
 import soundfile as sf
@@ -90,7 +94,8 @@ def coo(pitch=1.0, dur=0.5, seed=0, **_):
 def flap(dur=1.5, seed=0, **_):
     n = secs(dur); t = np.arange(n) / SR
     return stereo(norm(bp(noise(n, seed), 400, 3500) * (0.5 + 0.5 * np.sin(2 * np.pi * 17 * t)) ** 3 * np.sin(np.pi * t / dur)))
-LIB = dict(pop=pop, bang=bang, splat=splat, coo=coo, flap=flap, whoosh=whoosh, hit=hit, swish=swish, tick=tick, ding=ding, cluck=cluck, rumble=rumble, boing=boing)
+LIB = dict(pop=pop, whoosh=whoosh, hit=hit, swish=swish, tick=tick, ding=ding, cluck=cluck, rumble=rumble, boing=boing,
+           bang=bang, splat=splat, coo=coo, flap=flap)
 
 # ---------- music: bouncy major-key loop (I-vi-ii-V7), bass, offbeat plucks, kick/clap/hats, bell melody ----------
 KEYS = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11, "Bb": 10, "Eb": 3, "Ab": 8}

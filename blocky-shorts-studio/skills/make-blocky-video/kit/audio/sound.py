@@ -10,6 +10,10 @@ Effects (all stereo, 48 kHz, peak-normalised; call LIB[name](pitch=..., seed=...
   cluck   chicken cluck (pitch ~0.8-1.5); a crowd = many clucks spread over time
   rumble  low stampede / engine bed (use dur)
   boing   cartoon spring: jumps, bounces, pratfalls
+  bang    gunshot / cannon crack (a burst = count with a fixed "step"); pitch < 1 = bigger
+  splat   wet splat: things hitting, landing, getting messy
+  coo     pigeon / bird coo (pitch 0.35 = giant boss bird); a flock = many coos spread over time
+  flap    wing flapping bed (use dur)
 """
 import numpy as np
 import soundfile as sf
@@ -75,7 +79,23 @@ def rumble(dur=5.0, seed=9, **_):
 def boing(pitch=1.0, **_):
     n = secs(0.4); t = np.arange(n) / SR; f = 300 * pitch * (1 + 0.6 * np.sin(2 * np.pi * 18 * t) * np.exp(-6 * t))
     return stereo(norm(np.sin(phase(f, n)) * env(n, 0.002, 0.15)))
-LIB = dict(pop=pop, whoosh=whoosh, hit=hit, swish=swish, tick=tick, ding=ding, cluck=cluck, rumble=rumble, boing=boing)
+def bang(pitch=1.0, seed=0, **_):
+    n = secs(0.28); crack = hp(noise(n, seed), 1800) * env(n, 0.0003, 0.012)
+    body = np.sin(phase(np.geomspace(190 * pitch, 55 * pitch, n), n)) * env(n, 0.001, 0.045)
+    return stereo(norm(crack + 0.9 * body + 0.35 * lp(noise(n, seed + 1), 1400) * env(n, 0.002, 0.08)))
+def splat(pitch=1.0, seed=0, **_):
+    n = secs(0.22); t = np.linspace(0, 1, n)
+    wet = bp(noise(n, seed), 250 * pitch, 2200 * pitch) * env(n, 0.001, 0.05) * (1 + 0.6 * np.sin(2 * np.pi * 38 * t))
+    return stereo(norm(wet + 0.5 * np.sin(phase(np.geomspace(220 * pitch, 80, n), n)) * env(n, 0.001, 0.04)), pan=float(rng(seed).uniform(-0.5, 0.5)))
+def coo(pitch=1.0, dur=0.5, seed=0, **_):
+    n = secs(dur); t = np.linspace(0, 1, n); f = 330 * pitch * (1 + 0.12 * np.sin(np.pi * t) + 0.03 * np.sin(2 * np.pi * 7 * t * dur))
+    x = (np.sin(phase(f, n)) + 0.3 * np.sin(phase(2 * f, n))) * np.sin(np.pi * t) ** 0.7 * (0.75 + 0.25 * np.sin(2 * np.pi * 9 * t * dur))
+    return stereo(norm(lp(x.astype(np.float32), 1800)), pan=float(rng(seed).uniform(-0.6, 0.6)))
+def flap(dur=1.5, seed=0, **_):
+    n = secs(dur); t = np.arange(n) / SR
+    return stereo(norm(bp(noise(n, seed), 400, 3500) * (0.5 + 0.5 * np.sin(2 * np.pi * 17 * t)) ** 3 * np.sin(np.pi * t / dur)))
+LIB = dict(pop=pop, whoosh=whoosh, hit=hit, swish=swish, tick=tick, ding=ding, cluck=cluck, rumble=rumble, boing=boing,
+           bang=bang, splat=splat, coo=coo, flap=flap)
 
 # ---------- music: bouncy major-key loop (I-vi-ii-V7), bass, offbeat plucks, kick/clap/hats, bell melody ----------
 KEYS = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11, "Bb": 10, "Eb": 3, "Ab": 8}

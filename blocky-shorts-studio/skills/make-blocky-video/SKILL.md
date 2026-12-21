@@ -1,11 +1,11 @@
 ---
 name: make-blocky-video
-description: Make a 10-second vertical short in the Blocky Shorts style. Everything is built from boxes in low-poly 3D (Three.js) with a pastel sky, checkered grass and soft shadows. It has a narrated five-shot formula (hook title, threat, reaction close-up, twist, payoff), karaoke captions, slammed-in stamp labels and generated music and SFX. It is all made in code and renders in about 2 minutes. Use when the user says "use the blocky plugin", "make a blocky video", "another video like the chickens one", "in my blocky style", or asks for a low-poly box-style short, reel or TikTok.
+description: Make a 10-second vertical short in the Blocky Shorts style. Everything is built from boxes in low-poly 3D (Three.js) with a pastel sky, checkered grass and soft shadows. The script always follows four steps (the stakes, the big question, the head fake read energized with a dramatic pause before the snap, the re-hook) over five shots, with karaoke captions, slammed-in stamp labels, an offline narrator and generated music and SFX. It is all made in code and renders in about 2 minutes. Use when the user says "use the blocky plugin", "use this plugin to make a video", "make a blocky video", "another video like the chickens/pigeons one", "in my blocky style", or asks for a low-poly box-style short, reel or TikTok.
 ---
 
 # Make a Blocky Shorts video
 
-You make 10-second 9:16 shorts (720×1280, 30 fps) in one fixed look and one fixed story formula.
+You make 10-second 9:16 shorts (720×1280, 30 fps) in one fixed look and one fixed script formula (four steps).
 The user is usually not a developer. Do the technical work yourself and keep explanations short.
 
 Before writing anything, look at `reference/style-sheet.jpg` (one frame per shot of the example) and
@@ -16,41 +16,59 @@ Before writing anything, look at `reference/style-sheet.jpg` (one frame per shot
 
 1. Make a folder for the video: `blocky-videos/<slug>/` in the working folder, unless the user names another place.
    Copy everything in `kit/` into it (not `node_modules`/`build`) and run `npm install` there.
-2. Needs: Node 18+, ffmpeg, Python 3.10+ with numpy, scipy and soundfile. `audio/narrate.py` installs sherpa-onnx
-   and downloads the voice model once (~330 MB from GitHub, cached in `~/.cache/blocky-shorts`).
+2. Needs: Node 18+, ffmpeg, Python 3.10+ with numpy, scipy and soundfile. `audio/narrate.py` installs sherpa-onnx and
+   praat-parselmouth (for the excited head-fake delivery) and downloads the voice model once (~330 MB from GitHub, cached in `~/.cache/blocky-shorts`).
    `render.mjs` needs Playwright's Chromium. In Claude Code cloud sessions it is preinstalled, so don't reinstall it.
    On a fresh machine run `npm i -D playwright && npx playwright install chromium`.
 
-## 2. Write the story (`story.json`) with the formula
+## 2. Write the script (`story.json`) with the four steps
 
-Five narration lines, one per shot, 24–30 words in total. The voice must end by 9.6 s (narrate.py warns).
+Every script follows four steps, in this order, across five narration lines (one per shot). Aim for 22–30 words in total.
+The voice must end by 9.6 s: narrate.py prints the end time and flags it if the script is too long.
 
-| Shot | Narration line | On screen | Camera recipe (`SHOTS` in scene.js) |
-|---|---|---|---|
-| 1 Hook | The question: "Can 1 X stop 100 Y?" / "What if X…?" | **Title card** in 3 lines (blue / white / pink), no captions. Hero shouting, fist up | Low angle, hero in lower 2/3: cam (0.25,1.3,7.8)→(0.1,1.5,6.4), look (0,3.5,0), fov 50 |
-| 2 Threat | Stakes and escalation | **Pink stamp** "100 vs 1" style, slammed on the stakes word | Ground-level dolly, the crowd or threat charging the lens: cam (0,1.05,12.5)→(0,1.2,10.4), look (0,1.9,30), fov 56, light from the camera side |
-| 3 Reaction | "So he…": the turn | **Red stamp** naming the plan ("SECRET WEAPON") | Face close-up pushing in. Shock face, then a determined squint on word 3: cam (0.25,3.2,3.5)→(0.05,3.15,2.4), look (0,2.88,0) |
-| 4 Twist | The reveal, 3–5 words | **Green pill** naming the twist object | Over-the-shoulder action toward the threat: cam (1.9,3.7,-4.7)→(2.3,4.0,-5.5), look (0,1.7,8), fov 56 |
-| 5 Payoff | 2–3 word punchline ("GG. EZ.") | **Three gold stars** pop in on the words | High telephoto wide, hero celebrating above the crowd: cam (6.5,17,25)→(5.5,15.5,22.5), look (0,1.6,3.2), fov 32 |
+| Shot | Step (`beat`) | What the line does | Example (pigeons) | On screen | Camera recipe (`SHOTS` in scene.js) |
+|---|---|---|---|---|---|
+| 1 | **The stakes** (`stakes`) | What the hero stands to lose. Specific and personal (years, money, love) | "He saved five years for this car." | **Title card** in 3 lines (blue / white / pink) asking the matchup ("HIS NEW CAR / VS / 100 PIGEONS?"), no captions. Hero proud or shouting | Low angle, hero in lower 2/3: cam (0.25,1.3,7.8)→(0.1,1.5,6.4), look (0,3.5,0), fov 50 |
+| 2 | **The big question** (`question`) | The question the viewer now has to see answered: "What happens when…?", "Can one…?" Put the big number in it | "What happens when a hundred pigeons poop on it?" | **Pink stamp** ("100 vs 1") on the number word. The threat arrives | Ground-level dolly, the threat charging the lens: cam (0,1.05,12.5)→(0,1.2,10.4), look (0,1.9,30), fov 56, light from the camera side |
+| 3 | **The head fake: setup** (`fake-setup`) | The obvious, sensible move, so the viewer thinks they know what comes next | "He calmly grabs a sponge." | **Red stamp** naming the fake plan ("STAY CALM"). Face close-up acting it out, then the eyes snap open in the pause | Face close-up pushing in: cam (0.25,3.2,3.5)→(0.05,3.15,2.4), look (0,2.88,0) |
+| – | **Dramatic pause** (automatic) | 0.8 s of silence. The music drops away, then a whoosh into the cut | | Hold on the face: this is where the expression flips | |
+| 4 | **The head fake: snap** (`fake-snap`) | The twist that breaks the expectation. 2–4 words: a reversal word, then the twist ("Nope. The AK.", "Nah. Popcorn.") | "Nope. The AK." | **Green pill** naming the twist object. Put a `hit` sfx on `{cut: 3}` | Over-the-shoulder action toward the threat: cam (1.9,3.7,-4.7)→(2.3,4.0,-5.5), look (0,1.7,8), fov 56 |
+| 5 | **The re-hook** (`rehook`) | Land the win, then open a new loop: a bigger threat or a "but…" so they rewatch or follow. 4–6 words | "But they called for backup." | The hero celebrates, then the new threat shows up and he turns in shock. **Red stamp** "PART 2?" on the last word (or `stars` for a clean win with no sequel) | High telephoto wide, hero above the action: cam (6.5,17,25)→(5.5,15.5,22.5), look (0,1.6,3.2), fov 32 |
 
 Cuts land 0.1 s before each narration line, automatically.
 
+**The head fake has to sound energized and excited.** That is automatic from the `beat` labels. The setup is read
+**excited**: 2 semitones higher, a 1.5× wider pitch swing, 10% faster, 2.5 dB louder and brighter. Then comes the
+**0.8 s dramatic pause** with the music dropped to -14 dB. The snap is read **hype**: 3 semitones higher, 1.8× pitch swing,
+14% faster and 4 dB louder, and the music slams back in on it. It is the same narrator getting hyped, not a new voice.
+Write the setup with energy too ("He grabs a sponge like a pro!" style rather than a flat statement). Keep the pause at
+0.6 s or longer, and act the beat in the scene: hold the setup pose through the pause and flip the face near its end.
+
 `story.json` fields:
 - `slug`: output file name. `total`: 10.
-- `lines[]`: `say` (what the voice reads; numbers as words) and `show` (caption text, CAPS). Both need the **same word count**,
-  e.g. say "one" with show "1", but say "a hundred" (two words) needs show "A HUNDRED" (also two words).
+- `lines[]`: `beat` (stakes | question | fake-setup | fake-snap | rehook), `say` (what the voice reads; numbers as words)
+  and `show` (caption text, CAPS). `say` and `show` need the **same word count**, e.g. say "one" with show "1", but say
+  "a hundred" (two words) needs show "A HUNDRED" (also two words).
+  Optional per line: `delivery` (normal | excited | hype, or a dict of the `DELIVERY` fields in narrate.py) and `pause`
+  (seconds of silence before the line), to override what the beat sets.
 - `lexicon`: phonemes for words the voice doesn't know. narrate.py adds plurals by itself and stops with a list for
-  anything else. Copy phonemes from a similar word in the model's `lexicon-us-en.txt`.
+  anything else. Copy phonemes from a similar word in the model's `lexicon-us-en.txt` (e.g. "AK": `ˈ A k ˈ A`).
 - `title[]`: three lines `{text, color, word}`. `word` = the index of the line-1 word that pops it in. Keep each line
   ≤ 19 characters (56 px font, 720 px wide). Colors: `#5ec4ff`, `#ffffff`, `#ff8fca`.
-- `stamps[]`: `{shot (1-5), text, kind: pink|red|pill, line, word, plus?, top (px), tilt (deg)}`. One each in shots 2, 3 and 4.
-- `stars`: `{line: 4}` for the payoff stars, or `null`.
+- `stamps[]`: `{shot (1-5), text, kind: pink|red|pill, line, word, plus?, top (px), tilt (deg)}`. One each in shots 2–5.
+- `stars`: `{line: 4}` for payoff stars, or `null` when shot 5 ends on a re-hook stamp.
 - `music`: `{bpm: 112, key: "C", db: -21, seed}`. `db` is the music level before ducking: -17 is louder, -24 is quieter.
 - `voice`: `{name: "am_adam", speed: 1.08}`. Other narrators: am_michael, am_eric, bm_george.
-- `sfx[]`: story sounds on top of the automatic ones (title pops, cut whooshes, stamp hits, star dings):
-  `{name, at: {cut: n} | {line, word}, plus?, gain (dB), pitch?, jitter?, count?, spread (s)?, gainJitter?, dur?}`.
-  Names: pop, whoosh, hit, swish, tick, ding, cluck, rumble, boing (see `audio/sound.py`). A crowd is `count` copies
-  spread over `spread` seconds.
+- `sfx[]`: story sounds on top of the automatic ones (title pops, cut whooshes, stamp hits, star dings, the pause drop):
+  `{name, at: {cut: n} | {line, word}, plus?, gain (dB), pitch?, jitter?, count?, spread (s)? | step (s)?, gainJitter?, dur?}`.
+  Names: pop, whoosh, hit, swish, tick, ding, cluck, rumble, boing, bang, splat, coo, flap (see `audio/sound.py`).
+  A crowd is `count` copies at random times over `spread` seconds. A steady burst (gunfire, footsteps, drums) is
+  `count` copies exactly `step` seconds apart.
+
+`examples/pigeons-vs-new-car/` has a full four-step script (`story.json`) and its scene (`scene.js`: a flock, a rifle with
+muzzle flash and shell casings, and a giant boss reveal for the re-hook) with `preview.jpg`. The kit's chickens story
+is the engine example: its script came before the four steps (it opens on the question and ends on a payoff), and
+only its head fake follows the new rules.
 
 Show the user the five lines and labels in one short message, then keep going unless they object.
 
@@ -84,13 +102,15 @@ Style rules for everything you build:
 
 ```bash
 npm run voice    # build/vo.wav + build/timings.json (~5 s after the first run)
-npm run stills   # build/still_40,120,185,250,290.jpg: one per shot (~10 s)
+npm run stills   # build/still_<frame>.jpg: the middle of each shot + the end of the head-fake pause (~10 s)
 npm run render   # build/frames.mp4: 300 frames (~75-95 s)
 npm run mix      # out/<slug>.mp4 (~4 s)
 ```
 
 Check the stills before the full render. Tile them side by side
-(`ffmpeg -i still_40.jpg … -filter_complex hstack=5`) and look for these problems:
+(`ffmpeg -i still_a.jpg -i still_b.jpg … -filter_complex hstack=6`) and look for these problems:
+- The head fake reads: at the end of the pause the hero's face has flipped (eyes snap open, shock or anger), and the snap
+  shot shows the twist object clearly.
 - The title fits (no letters cut at the edges), and captions don't cover the hero's mouth (lower the close-up's look-at y).
 - No empty bottom third in the threat shot. If there is one, move the camera closer to the crowd.
 - Crowd and faces are lit, not grey (sunOff from the camera side).
@@ -98,7 +118,8 @@ Check the stills before the full render. Tile them side by side
 - Particles spread out and don't fly as one clump (wider random velocities).
 
 After the mix, make a contact sheet of the final video (`fps=1.4,scale=200:-1,tile=7x2`) and check loudness
-(`ebur128`: about -15 LUFS, peak -1 dBFS). Then send the MP4 to the user. If the folder is in a git repository, commit it.
+(`ebur128`: about -14 LUFS, peak -1 dBFS). Listen-check by numbers: the head-fake lines should measure higher and louder
+than the others (narrate.py prints each line's delivery) and the pause should be near-silent apart from the whoosh. Then send the MP4 to the user. If the folder is in a git repository, commit it.
 
 ## Files
 
@@ -108,7 +129,8 @@ After the mix, make a contact sheet of the final video (`fps=1.4,scale=200:-1,ti
 | `kit/scene.js` | Engine (KEEP) plus the example cast, set and shots (REWRITE) |
 | `kit/index.html` | Fonts (Lilita One, Montserrat 900) and the CSS for title, captions, stamps and stars |
 | `kit/render.mjs` | Headless Chromium frame-by-frame render into ffmpeg (`--stills a,b,c` for checks) |
-| `kit/audio/narrate.py` | Offline voice (Kokoro am_adam) plus word timings, with a dictionary check |
+| `kit/audio/narrate.py` | Offline voice (Kokoro am_adam), head-fake delivery and pauses, word timings, dictionary check |
 | `kit/audio/sound.py` | Music bed and effects library, generated in code |
-| `kit/audio/mix.py` | Automatic formula cues plus story SFX, music ducking, mastering and mux |
-| `reference/` | Style frames of the example, one per shot |
+| `kit/audio/mix.py` | Automatic formula cues (including the head-fake music drop), story SFX, ducking, mastering and mux |
+| `examples/pigeons-vs-new-car/` | A full four-step video: `story.json`, `scene.js` and a `preview.jpg` contact sheet |
+| `reference/` | Style frames of the chickens example, one per shot |

@@ -1,7 +1,18 @@
 {
   "name": "blocky-shorts-studio",
-  "version": "0.1.0",
-  "description": "Make 10-second vertical shorts in a blocky low-poly 3D style: box-built characters, pastel sky, a five-shot narrated formula (hook title, threat, reaction, twist, payoff), karaoke captions, stamp labels, offline voice, and music and SFX generated in code. Renders in about 2 minutes on CPU.",
-  "author": { "name": "Blocky Shorts Studio" },
-  "keywords": ["video", "shorts", "reels", "tiktok", "three.js", "low-poly", "animation", "voiceover"]
+  "version": "0.2.0",
+  "description": "Make 10-second vertical shorts in a blocky low-poly 3D style: box-built characters, pastel sky, a four-step script (the stakes, the big question, an energized head fake with a dramatic pause, the re-hook) over five shots, karaoke captions, stamp labels, offline voice, and music and SFX generated in code. Renders in about 2 minutes on CPU.",
+  "author": {
+    "name": "Blocky Shorts Studio"
+  },
+  "keywords": [
+    "video",
+    "shorts",
+    "reels",
+    "tiktok",
+    "three.js",
+    "low-poly",
+    "animation",
+    "voiceover"
+  ]
 }
