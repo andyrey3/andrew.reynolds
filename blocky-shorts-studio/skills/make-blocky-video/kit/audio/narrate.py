@@ -5,9 +5,10 @@ First run downloads the voice model (~330 MB, from the sherpa-onnx GitHub releas
 (override with BLOCKY_MODELS). Words missing from the voice dictionary would be skipped silently, so they are
 checked first: plurals are added automatically, anything else stops the run with a list to put in story.json "lexicon".
 
-Delivery: each line's "beat" sets how it is read. The head fake is read energized and excited: "fake-setup" gets the
-"excited" delivery, then a dramatic pause (0.8 s), then "fake-snap" gets the bigger "hype" delivery. A line can override
-with "delivery" (normal | excited | hype, or a dict of the DELIVERY fields) and "pause" (silence before it, seconds).
+Delivery: each line's "beat" sets how it is read. There is a 0.5 s break between the stakes and the big question.
+The head fake is read energized and excited: "fake-setup" gets the "excited" delivery, then a dramatic pause (0.8 s),
+then "fake-snap" gets the bigger "hype" delivery. Other lines are 0.22 s apart. A line can override with "delivery"
+(normal | excited | hype, or a dict of the DELIVERY fields) and "pause" (silence before it, seconds).
 Excited/hype raise the pitch and widen its swing with Praat's PSOLA (praat-parselmouth), read a bit faster, and push
 the level and brightness, so it sounds like the same narrator getting hyped.
 """
@@ -26,9 +27,11 @@ DELIVERY = {"normal":  dict(speed=1.0, semis=0, swing=1.0, push=0, bright=0),
             "excited": dict(speed=1.1, semis=2, swing=1.5, push=2.5, bright=0.3),
             "hype":    dict(speed=1.14, semis=3, swing=1.8, push=4, bright=0.45)}
 BEATS = {"fake-setup": {"delivery": "excited"}, "fake-snap": {"delivery": "hype", "pause": 0.8}}
+BREAKS = {frozenset(("stakes", "question")): 0.5}  # the pause between these two beats, in either order
 
-def delivery(ln):
-    d = {**BEATS.get(ln.get("beat"), {}), **{k: ln[k] for k in ("delivery", "pause") if k in ln}}
+def delivery(ln, prev=None):
+    brk = BREAKS.get(frozenset(((prev or {}).get("beat"), ln.get("beat"))))
+    d = {**({"pause": brk} if brk else {}), **BEATS.get(ln.get("beat"), {}), **{k: ln[k] for k in ("delivery", "pause") if k in ln}}
     v = d.get("delivery", "normal")
     return {**DELIVERY["normal"], **(DELIVERY[v] if isinstance(v, str) else v)}, d.get("pause", GAP), v if isinstance(v, str) else "custom"
 
@@ -95,9 +98,9 @@ def main():
         dict_dir=f"{D}/dict", lexicon=lexfile), num_threads=4), max_num_sentences=1))
     sr, sid = tts.sample_rate, VOICES.index(voice)
     clips = []
-    for ln in story["lines"]:
+    for i, ln in enumerate(story["lines"]):
         if len(ln["say"].split()) != len(ln["show"].split()): sys.exit(f'"say" and "show" need the same number of words: {ln}')
-        dv, pause, how = delivery(ln)
+        dv, pause, how = delivery(ln, story["lines"][i - 1] if i else None)
         a = np.array(tts.generate(ln["say"], sid=sid, speed=speed * dv["speed"]).samples, np.float32)
         nz = np.where(np.abs(a) > 0.01 * np.abs(a).max())[0]
         clips.append((energize(a[max(0, nz[0] - int(0.02 * sr)): nz[-1] + int(0.05 * sr)], sr, dv), dv, pause, how))

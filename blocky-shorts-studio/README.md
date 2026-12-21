@@ -5,8 +5,8 @@ Say **"use the blocky plugin to make a video about …"** and Claude builds a 10
 ![style](skills/make-blocky-video/reference/style-sheet.jpg)
 
 - Box-built low-poly 3D characters and sets (Three.js), with a pastel sky, checkered grass and soft shadows
-- A four-step script over five shots: **the stakes** → **the big question** → **the head fake** (setup, a dramatic
-  pause, then the snap) → **the re-hook**
+- A four-step script over five shots: **the stakes** → (a 0.5 s break) → **the big question** → **the head fake**
+  (setup, a 0.8 s dramatic pause, then the snap) → **the re-hook**
 - The head fake is read energized and excited: the same narrator, pitched up with a livelier swing, faster and louder,
   and the music drops away in the pause before the snap
 - Karaoke captions, slammed-in stamp labels and payoff stars
