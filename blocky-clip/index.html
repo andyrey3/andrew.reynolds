@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Blocky clip</title>
+<title>Blocky Shorts</title>
 <style>
   @font-face { font-family: "Lilita One"; src: url(node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2) format("woff2"); }
   @font-face { font-family: "Montserrat"; font-weight: 900; src: url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2) format("woff2"); }
@@ -10,7 +10,7 @@
   #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
   #c { position: absolute; inset: 0; width: 720px; height: 1280px; }
   .ui { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }
-  /* title: big rounded letters, thick navy outline (video 4's opening card) */
+  /* title: big rounded letters, thick navy outline (hook card) */
   #title { top: 110px; font: 56px/1.08 "Lilita One"; }
   #title div { -webkit-text-stroke: 11px #14284a; paint-order: stroke fill; transform-origin: 50% 60%; }
   /* karaoke caption: white words turn yellow as they are spoken */
@@ -21,7 +21,7 @@
   .stamp { position: absolute; left: 50%; white-space: nowrap; font: 60px/1 "Lilita One"; padding: 10px 26px 6px;
            border: 7px solid currentColor; border-radius: 16px; background: rgba(255,255,255,.93); opacity: 0; }
   .pink { color: #ff3d9a; } .red { color: #e8202a; }
-  .pill { color: #fff; background: #1f9d4c; border: 5px solid #fff; border-radius: 14px; font: 900 42px/1 "Montserrat";
+  .stamp.pill { color: #fff; background: #1f9d4c; border: 5px solid #fff; border-radius: 14px; font: 900 42px/1 "Montserrat";
           padding: 12px 24px; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
   #stars { top: 110px; display: flex; justify-content: center; gap: 14px; }
   #stars svg { width: 130px; height: 130px; opacity: 0; }
@@ -34,15 +34,8 @@
 <body>
 <div id="stage">
   <canvas id="c" width="720" height="1280"></canvas>
-  <div id="title" class="ui">
-    <div style="color:#5ec4ff">CAN 1 FARMER</div>
-    <div style="color:#ffffff">STOP</div>
-    <div style="color:#ff8fca">100 ANGRY CHICKENS?</div>
-  </div>
+  <div id="title" class="ui"></div>
   <div id="cap" class="ui"></div>
-  <div id="s0" class="stamp pink" style="top:250px">100 vs 1</div>
-  <div id="s1" class="stamp red" style="top:150px">SECRET WEAPON</div>
-  <div id="s2" class="stamp pill" style="top:140px">1 BUCKET OF CORN</div>
   <div id="stars" class="ui"></div>
 </div>
 <script type="module" src="scene.js"></script>

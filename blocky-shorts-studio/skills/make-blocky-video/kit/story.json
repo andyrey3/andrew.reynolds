@@ -1,0 +1,33 @@
+{
+  "slug": "farmer-vs-chickens",
+  "total": 10,
+  "voice": { "name": "am_adam", "speed": 1.08 },
+  "lexicon": { "chickens": "ʧ ˈ ɪ k ə n z", "geegee": "ʤ ˈ i ʤ ˈ i" },
+  "lines": [
+    { "say": "Can one farmer stop a hundred angry chickens?", "show": "CAN 1 FARMER STOP A HUNDRED ANGRY CHICKENS?" },
+    { "say": "They want revenge for every egg he ever took.", "show": "THEY WANT REVENGE FOR EVERY EGG HE EVER TOOK." },
+    { "say": "So he grabs his secret weapon.", "show": "SO HE GRABS HIS SECRET WEAPON." },
+    { "say": "One bucket of corn.", "show": "ONE BUCKET OF CORN." },
+    { "say": "Geegee. Easy.", "show": "GG. EZ." }
+  ],
+  "title": [
+    { "text": "CAN 1 FARMER", "color": "#5ec4ff", "word": 0 },
+    { "text": "STOP", "color": "#ffffff", "word": 3 },
+    { "text": "100 ANGRY CHICKENS?", "color": "#ff8fca", "word": 4 }
+  ],
+  "stamps": [
+    { "shot": 2, "text": "100 vs 1", "kind": "pink", "line": 1, "word": 2, "top": 250, "tilt": -7 },
+    { "shot": 3, "text": "SECRET WEAPON", "kind": "red", "line": 2, "word": 4, "top": 150, "tilt": 6 },
+    { "shot": 4, "text": "1 BUCKET OF CORN", "kind": "pill", "line": 3, "word": 0, "plus": 0.05, "top": 140, "tilt": 0 }
+  ],
+  "stars": { "line": 4 },
+  "music": { "bpm": 112, "key": "C", "db": -21, "seed": 4 },
+  "sfx": [
+    { "name": "hit", "at": { "cut": 2 }, "pitch": 0.7, "gain": -9 },
+    { "name": "rumble", "at": { "cut": 1, "plus": -0.3 }, "dur": 5.2, "gain": -20 },
+    { "name": "cluck", "at": { "cut": 1, "plus": -0.2 }, "count": 34, "spread": 5.4, "pitch": 0.85, "jitter": 0.4, "gain": -19, "gainJitter": 4 },
+    { "name": "swish", "at": { "line": 3, "word": 0, "plus": 0.22 }, "gain": -5 },
+    { "name": "tick", "at": { "line": 3, "word": 0, "plus": 0.95 }, "count": 14, "spread": 0.6, "pitch": 1.6, "jitter": 1.0, "gain": -20 },
+    { "name": "cluck", "at": { "cut": 4 }, "count": 10, "spread": 1.3, "pitch": 1.2, "jitter": 0.3, "gain": -22 }
+  ]
+}

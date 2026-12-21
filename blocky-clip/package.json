@@ -1,15 +1,16 @@
 {
-  "name": "blocky-clip",
+  "name": "blocky-short",
   "version": "1.0.0",
-  "description": "",
+  "description": "Blocky Shorts project: box-built low-poly 3D vertical short, rendered in code",
   "main": "render.mjs",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "voice": "python3 audio/narrate.py",
+    "stills": "node render.mjs --stills 40,120,185,250,290",
+    "render": "node render.mjs",
+    "mix": "python3 audio/mix.py",
+    "build": "npm run voice && npm run render && npm run mix"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "@fontsource/lilita-one": "^5.3.1",
     "@fontsource/montserrat": "^5.3.1",

@@ -1,10 +1,12 @@
-// Blocky low-poly 3D clip in the style of video 4: box-built characters, flat pastel sky and grass,
-// soft shadows, outlined captions and slammed-in stamp labels. Every frame is a pure function of time,
-// so render.mjs can seek frame by frame.
+// Blocky Shorts engine: box-built low-poly 3D, pastel sky, soft shadows, karaoke captions and slammed-in stamps.
+// Every frame is a pure function of time t, so render.mjs can seek frame by frame.
+// Sections marked KEEP are the engine. Sections marked REWRITE are the example story (farmer vs 100 chickens):
+// replace them for a new video. Words, title, stamps and stars come from story.json.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const W = 720, H = 1280, FPS = 30;
+const STORY = await (await fetch('story.json')).json();
 const T = await (await fetch('build/timings.json')).json();
 const L = T.lines, word = (l, w) => L[l].words[w].t;
 const CUT = [0, L[1].start - 0.1, L[2].start - 0.1, L[3].start - 0.1, L[4].start - 0.1, T.total];
@@ -16,7 +18,7 @@ const back = k => { const c = 2.2; k = clamp(k) - 1; return 1 + (c + 1) * k * k 
 const prog = (t, a, d) => clamp((t - a) / d);
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-// ---------- renderer, sky, light ----------
+// ---------- KEEP: renderer, sky, light ----------
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -34,7 +36,7 @@ Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, n
 scene.add(sun, sun.target);
 const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 400);
 
-// ---------- builders ----------
+// ---------- KEEP: builders (box, mesh, group) | REWRITE below them: the set ----------
 const cache = {};
 const M = (c, flat = false) => (cache[c + flat] ??= new THREE.MeshLambertMaterial({ color: c, flatShading: flat }));
 function box(w, h, d, c, x = 0, y = 0, z = 0, parent = scene) {
@@ -100,7 +102,7 @@ for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; const h = mesh(new 
 [[-14, 22, -60, 1.4], [16, 27, -70, 1.7], [-2, 31, -85, 1.3], [-18, 20, 70, 1.5], [12, 26, 80, 1.8], [30, 22, 20, 1.4], [-34, 24, 10, 1.6], [4, 34, 95, 1.4]]
   .forEach(c => cloud(...c));
 
-// ---------- the farmer (articulated boxes) ----------
+// ---------- REWRITE: hero character (articulated boxes, posed by pose() and face()) ----------
 const farmer = group(); const P = {};
 for (const s of [-1, 1]) {
   const leg = group(s * 0.3, 1.25, 0, farmer); box(0.5, 1.05, 0.55, '#3a6cb5', 0, -0.55, 0, leg); box(0.56, 0.26, 0.72, '#5b3a22', 0, -1.12, 0.06, leg);
@@ -148,7 +150,7 @@ function pose(o = {}) {
   head.rotation.set(...(o.head || [0, 0, 0])); farmer.position.y = o.hop || 0; farmer.rotation.y = o.turn || 0;
 }
 
-// ---------- 100 angry chickens: one merged box model, drawn as instances ----------
+// ---------- REWRITE: crowd (one merged box model drawn as instances) and particles ----------
 function piece(w, h, d, c, x, y, z, rz = 0) {
   const g = new THREE.BoxGeometry(w, h, d); if (rz) g.rotateZ(rz); g.translate(x, y, z);
   const col = new THREE.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3);
@@ -215,7 +217,7 @@ function chickensAt(t) {
   corn.instanceMatrix.needsUpdate = true;
 }
 
-// ---------- shots: camera moves and the farmer's acting ----------
+// ---------- REWRITE: the five shots (camera moves) and the acting in each ----------
 const SHOTS = [
   { cam: [[0.25, 1.3, 7.8], [0.1, 1.5, 6.4]], look: [[0, 3.5, 0], [0, 3.55, 0]], fov: 50, sun: [0, 0, 0] },      // title, farmer shouting
   { cam: [[0, 1.05, 12.5], [0, 1.2, 10.4]], look: [[0, 1.9, 30], [0, 2.05, 30]], fov: 56, sun: [0, 0, 20], sunOff: [10, 22, -14] },        // the stampede
@@ -244,38 +246,44 @@ function act(i, t, k) {
   }
 }
 
-// ---------- overlays ----------
+// ---------- KEEP: overlays, driven by story.json ----------
 const $ = id => document.getElementById(id);
-const titleLines = [...$('title').children], titleAt = [word(0, 0), word(0, 3), word(0, 4)];
-const chunks = [];
+const ui = (text, cls, parent) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; parent.appendChild(d); return d; };
+const titleLines = STORY.title.map(l => { const d = ui(l.text, '', $('title')); d.style.color = l.color; return d; });
+const titleAt = STORY.title.map(l => word(0, l.word));
+const chunks = [];                                    // captions: lines 2-5, up to 3 words a chunk
 for (let l = 1; l < L.length; l++) {
   const w = L[l].words, n = Math.ceil(w.length / 3), size = Math.ceil(w.length / n);
   for (let i = 0; i < w.length; i += size) chunks.push(w.slice(i, i + size));
 }
-const stamps = [[$('s0'), word(1, 2), -7], [$('s1'), word(2, 4), 6], [$('s2'), word(3, 0) + 0.05, 0]];
+const stamps = STORY.stamps.map(s => {
+  const el = ui(s.text, `stamp ${s.kind}`, $('stage')); el.style.top = `${s.top}px`;
+  return [el, word(s.line, s.word) + (s.plus || 0), s.tilt || 0, s.shot - 1];
+});
 const STAR = '<svg viewBox="0 0 100 100"><polygon points="50,6 61,38 95,38 68,58 78,92 50,72 22,92 32,58 5,38 39,38" fill="#ffd23a" stroke="#3a2600" stroke-width="7" stroke-linejoin="round"/></svg>';
-$('stars').innerHTML = STAR.repeat(3);
-const stars = [...$('stars').children], starAt = [word(4, 0) - 0.05, word(4, 0) + 0.22, word(4, 1) + 0.05];
+$('stars').innerHTML = STORY.stars ? STAR.repeat(3) : '';
+const stars = [...$('stars').children], sl = STORY.stars ? STORY.stars.line : 4;
+const starAt = [word(sl, 0) - 0.05, word(sl, 0) + 0.22, word(sl, Math.min(1, L[sl].words.length - 1)) + 0.05];
 let lastChunk = null;
 function overlays(t, shot) {
-  titleLines.forEach((el, i) => { const s = back(prog(t, titleAt[i], 0.22)); el.style.transform = `scale(${s})`; el.style.opacity = shot === 0 ? (t >= titleAt[i] ? 1 : 0) : 0; });
+  titleLines.forEach((el, i) => { const s = back(prog(t, titleAt[i], 0.22)); el.style.transform = `scale(${s})`; el.style.opacity = shot === 0 && t >= titleAt[i] ? 1 : 0; });
   let cur = null;
   for (const c of chunks) if (t >= c[0].t - 0.06) cur = c;
-  if (t < CUT[1]) cur = null;
+  if (t < CUT[1]) cur = null;                         // shot 1 shows the title instead of captions
   if (cur !== lastChunk) { $('cap').innerHTML = cur ? cur.map(w => `<span>${w.w}</span>`).join(' ') : ''; lastChunk = cur; }
   if (cur) {
     [...$('cap').children].forEach((s, i) => s.classList.toggle('on', t >= cur[i].t));
     $('cap').style.transform = `scale(${0.82 + 0.18 * back(prog(t, cur[0].t - 0.06, 0.14))})`;
   }
-  stamps.forEach(([el, at, rot], i) => {
-    const k = prog(t, at, 0.16), vis = t >= at && shot === i + 1;
+  stamps.forEach(([el, at, rot, sh]) => {
+    const k = prog(t, at, 0.16), vis = t >= at && shot === sh;
     el.style.opacity = vis ? Math.min(1, k * 3) : 0;
     el.style.transform = `translateX(-50%) rotate(${rot}deg) scale(${lerp(2.1, 1, back(k))})`;
   });
   stars.forEach((el, i) => { const k = prog(t, starAt[i], 0.2); el.style.opacity = t >= starAt[i] ? 1 : 0; el.style.transform = `scale(${back(k)}) rotate(${(1 - k) * -40}deg)`; });
 }
 
-// ---------- seek ----------
+// ---------- KEEP: seek ----------
 window.seek = f => {
   const t = f / FPS; let i = 0; while (i < 4 && t >= CUT[i + 1]) i++;
   const S = SHOTS[i], k = ease(prog(t, CUT[i], CUT[i + 1] - CUT[i]));
