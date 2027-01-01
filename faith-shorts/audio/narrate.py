@@ -3,7 +3,7 @@
   python3 audio/narrate.py [episode]     -> episodes/<episode>/build/vo.wav + timings.json   (default: 01-kitchen-floor)
 
 story.json: "voices" gives each speaker a voice (a name, or a mix like {"am_michael": 0.7, "am_onyx": 0.3}), a speed and an
-optional "pitch" (1.07 = a little higher, same pace); each line has who, say, shot, and optional "pause" (silence before
+optional "pitch" (1.07 = a little higher, same pace), or "recorded": true to use your own recording (see import_voice.py); each line has who, say, shot, and optional "pause" (silence before
 it, default "gap"). Every sentence is cached, so only changed lines are spoken again. Words the voice does not know would be
 skipped silently, so they stop the run with a list for "lexicon".
 """
@@ -46,7 +46,21 @@ def main():
     def key(l, s):
         v = S["voices"][l["who"]]; sp = v["speed"] * l.get("speed", 1)
         return f"{EP}/build/voice/" + hashlib.sha1(json.dumps([s, v["voice"], round(sp, 4), extra] + ([v["pitch"]] if "pitch" in v else [])).encode()).hexdigest()[:16] + ".wav", s, json.dumps(v["voice"]), sp, v.get("pitch", 1)
-    jobs = {k[0]: k for l in S["lines"] for s in split(l["say"]) if not os.path.exists((k := key(l, s))[0])}
+    own = lambda l: f"{EP}/voice/{l['who']}/{l['id']}.wav" if S["voices"][l["who"]].get("recorded") else None
+    lost = [l["id"] for l in S["lines"] if own(l) and not os.path.exists(own(l))]
+    if lost: sys.exit(f"No recording for: {', '.join(lost)}. Run audio/import_voice.py first.")
+    def takes(l):
+        """[(sentence, sound)]: one file per sentence, or a recorded line cut at its longest pauses"""
+        S_ = split(l["say"])
+        if not own(l): return [(s, sf.read(key(l, s)[0], dtype="float32")[0]) for s in S_]
+        x, _ = sf.read(own(l), dtype="float32"); h = 240; e = np.sqrt(np.mean(x[: len(x) // h * h].reshape(-1, h) ** 2, 1)); q = e < np.percentile(e, 95) * 0.06; runs, st = [], None
+        for i, v in enumerate(list(q) + [False]):
+            if v and st is None: st = i
+            if not v and st is not None: runs += [(i - st, (st + i) // 2)] if st > 3 and i < len(q) - 3 else []; st = None
+        runs = sorted(r[1] for r in sorted(r for r in runs if r[0] >= 8)[::-1][: len(S_) - 1])
+        if len(runs) < len(S_) - 1: return [(l["say"], x)]
+        c = [0] + [r * h for r in runs] + [len(x)]; return [(s, x[a:b]) for s, a, b in zip(S_, c, c[1:])]
+    jobs = {k[0]: k for l in S["lines"] if not own(l) for s in split(l["say"]) if not os.path.exists((k := key(l, s))[0])}
     if jobs:
         raw = np.fromfile(f"{D}/voices.bin", np.float32).reshape(-1, 510, 256); bank = raw.copy(); slots = {}      # every speaker gets a slot; mixes are weighted sums
         for n_, v in enumerate(S["voices"].values()): m = v["voice"] if isinstance(v["voice"], dict) else {v["voice"]: 1}; bank[n_] = sum(w * raw[VOICES.index(k)] for k, w in m.items()); slots[json.dumps(v["voice"])] = n_
@@ -55,13 +69,13 @@ def main():
     sr, out, t, lines = 24000, [], 0.0, []
     lv = {}
     for l in S["lines"]:                                   # same loudness for every speaker
-        for s in split(l["say"]): x, _ = sf.read(key(l, s)[0], dtype="float32"); lv.setdefault(l["who"], []).append(x[np.abs(x) > 0.02])
+        for _, x in takes(l): lv.setdefault(l["who"], []).append(x[np.abs(x) > 0.02])
     gain = {w: 0.09 / np.sqrt(np.mean(np.concatenate(v) ** 2)) for w, v in lv.items()}
     for l in S["lines"]:
         pause = l.get("pause", S.get("gap", 0.4)); out.append(np.zeros(int(pause * sr), np.float32)); t += pause
         start, words = t, []
-        for k, s in enumerate(split(l["say"])):
-            x, _ = sf.read(key(l, s)[0], dtype="float32"); nz = np.where(np.abs(x) > 0.01 * np.abs(x).max())[0]; x = x[max(0, nz[0] - 480): nz[-1] + 1200] * gain[l["who"]]
+        for k, (s, x) in enumerate(takes(l)):
+            nz = np.where(np.abs(x) > 0.01 * np.abs(x).max())[0]; x = x[max(0, nz[0] - 480): nz[-1] + 1200] * gain[l["who"]]
             if k: g = l.get("sentenceGap", S.get("sentenceGap", 0.28)); out.append(np.zeros(int(g * sr), np.float32)); t += g
             ws = s.split(); w = np.array([len(y) + 2 + 3 * (y[-1] in ",") for y in ws], float); e = np.concatenate([[0], np.cumsum(w)[:-1]]) / w.sum() * len(x) / sr
             words += [{"w": a, "t": round(float(t + b), 3)} for a, b in zip(ws, e)]; out.append(x); t += len(x) / sr

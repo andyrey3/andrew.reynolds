@@ -48,6 +48,10 @@ EP=02-pharmacy ./patch.sh 800 910                         # optional: redo only 
 python3 audio/mix.py 02-pharmacy                          # music, sound and the finished MP4 in out/
 ```
 
+To use a narrator recorded elsewhere (Google AI Studio's Achird, for example): run
+`python3 audio/import_voice.py 01-kitchen-floor JESUS --script`, record those lines in one take, then
+`python3 audio/import_voice.py 01-kitchen-floor JESUS take.wav` and set `"recorded": true` for that speaker in story.json.
+
 - `episodes/*/story.json`: the script, pauses, voices, title, verse, help card, sound cues.
 - `episodes/*/scene.js`: cast, camera shots, faces and acting for that episode.
 - `people.js` makes characters (`makePerson`), `sets.js` has the places and props, `show.js` has captions, cuts and end cards.
