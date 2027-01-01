@@ -2,6 +2,7 @@
 
   python3 audio/mix.py [episode]     -> episodes/<episode>/build/mix.wav and out/<slug>.mp4   (--sound-only: just the mix)
 story.json: "music": {"db", "lift": [line, word]}  "sfx": [name, line, word, plus, gain dB, {pitch, dur, count, step, nth}]
+--clip 10 makes a short test from the first 10 seconds (needs frames_clip.mp4: node render.mjs --frames 0-300, see clip.sh).
 "places": [[shot or "*", ambience, gain dB], ...] plays an ambience while that shot is on screen. Music and effects sit under the voices.
 Master: peak -1 dBFS, about -14.5 LUFS.
 """
@@ -13,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sound as snd  # noqa: E402
 from sound import SR, secs, db, rms_db, place, follow, LIB  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); EP = os.path.join(ROOT, "episodes", next((a for a in sys.argv[1:] if not a.startswith("-")), "01-kitchen-floor"))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); EP = os.path.join(ROOT, "episodes", next((a for a in sys.argv[1:] if not a.startswith("-") and not a.isdigit()), "01-kitchen-floor")); CLIP = int(sys.argv[sys.argv.index("--clip") + 1]) if "--clip" in sys.argv else 0
 S = json.load(open(f"{EP}/story.json", encoding="utf-8")); T = json.load(open(f"{EP}/build/timings.json")); L = T["lines"]; TOTAL = T["total"]; ID = {l["id"]: l for l in L}
 END = T["voiceEnd"] + 0.35
 def at(line, w, nth=0):
@@ -49,10 +50,12 @@ def main():
     out += fx * (1 - 0.35 * follow(vo, 0.01, 0.12))[:, None]
     wet = snd.reverb(np.stack([vo, vo], 1), 0.5, 0.1, 9); out += wet * db(-1.5)                   # a touch of kitchen on the voices
     out *= db(M.get("master", 6.2)); pk = maximum_filter1d(np.abs(out).max(1), secs(0.008)); g = uniform_filter1d(np.minimum(1, db(-1.2) / np.maximum(pk, 1e-6)), secs(0.006)); out = np.clip(out * g[:, None], -db(-1), db(-1))
-    sf.write(f"{EP}/build/mix.wav", out, SR, subtype="PCM_16")
-    if "--sound-only" in sys.argv: return print("wrote build/mix.wav")
-    os.makedirs(f"{ROOT}/out", exist_ok=True); dst = f"{ROOT}/out/{os.path.basename(EP)[:2]}-{S['slug']}.mp4"
-    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", f"{EP}/build/frames.mp4", "-i", f"{EP}/build/mix.wav", "-c:v", "libx264", "-preset", "faster", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", dst])
+    wav, pic, tag = ("mix_clip.wav", "frames_clip.mp4", f"-{CLIP}s") if CLIP else ("mix.wav", "frames.mp4", "")
+    if CLIP: out = out[: secs(CLIP)]; out[-secs(0.35):] *= np.linspace(1, 0, secs(0.35))[:, None]
+    sf.write(f"{EP}/build/{wav}", out, SR, subtype="PCM_16")
+    if "--sound-only" in sys.argv: return print("wrote build/" + wav)
+    os.makedirs(f"{ROOT}/out", exist_ok=True); dst = f"{ROOT}/out/{os.path.basename(EP)[:2]}-{S['slug']}{tag}.mp4"
+    subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", f"{EP}/build/{pic}", "-i", f"{EP}/build/{wav}", "-c:v", "libx264", "-preset", "faster", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", dst])
     print(f"wrote {os.path.relpath(dst, ROOT)}")
 
 if __name__ == "__main__": main()

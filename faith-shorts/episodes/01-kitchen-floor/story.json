@@ -6,8 +6,8 @@
    "speed": 0.98
   },
   "JESUS": {
-   "voice": "am_michael",
-   "speed": 0.96
+   "voice": "am_adam",
+   "speed": 0.95
   }
  },
  "gap": 0.42,
@@ -49,7 +49,7 @@
    "id": "weeks",
    "who": "NOAH",
    "shot": "noah",
-   "pause": 0.7,
+   "pause": 1.2,
    "say": "I haven't prayed in weeks."
   },
   {
@@ -278,11 +278,12 @@
   "Outside the US: findahelpline.com"
  ],
  "music": {
-  "db": -25,
+  "db": -35,
   "lift": [
    "hey",
    "cut"
-  ]
+  ],
+  "master": 9.2
  },
  "places": [
   [

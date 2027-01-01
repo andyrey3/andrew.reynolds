@@ -42,6 +42,7 @@ npm install                         # once
 cp -r episodes/01-kitchen-floor episodes/02-pharmacy      # then edit story.json and scene.js
 python3 audio/narrate.py 02-pharmacy                      # voices and word timing
 EP=02-pharmacy node render.mjs --stills auto              # one picture per camera cut, to check first
+EP=02-pharmacy ./clip.sh 10                               # quick test of the first 10 seconds
 EP=02-pharmacy ./render-all.sh                            # all frames
 EP=02-pharmacy ./patch.sh 800 910                         # optional: redo only these frames after a fix
 python3 audio/mix.py 02-pharmacy                          # music, sound and the finished MP4 in out/
