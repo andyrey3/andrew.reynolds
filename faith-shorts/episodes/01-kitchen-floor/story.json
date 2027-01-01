@@ -6,7 +6,11 @@
    "speed": 0.98
   },
   "JESUS": {
-   "voice": "am_adam",
+   "voice": {
+    "am_michael": 0.7,
+    "am_onyx": 0.3
+   },
+   "pitch": 1.07,
    "speed": 0.95
   }
  },

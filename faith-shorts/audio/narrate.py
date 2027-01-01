@@ -2,7 +2,8 @@
 
   python3 audio/narrate.py [episode]     -> episodes/<episode>/build/vo.wav + timings.json   (default: 01-kitchen-floor)
 
-story.json: "voices" gives each speaker a voice and speed; each line has who, say, shot, and optional "pause" (silence before
+story.json: "voices" gives each speaker a voice (a name, or a mix like {"am_michael": 0.7, "am_onyx": 0.3}), a speed and an
+optional "pitch" (1.07 = a little higher, same pace); each line has who, say, shot, and optional "pause" (silence before
 it, default "gap"). Every sentence is cached, so only changed lines are spoken again. Words the voice does not know would be
 skipped silently, so they stop the run with a list for "lexicon".
 """
@@ -17,13 +18,15 @@ VOICES = ("af_alloy,af_aoede,af_bella,af_heart,af_jessica,af_kore,af_nicole,af_n
           "am_fenrir,am_liam,am_michael,am_onyx,am_puck,am_santa,bf_alice,bf_emma,bf_isabella,bf_lily,bm_daniel,bm_fable,bm_george,bm_lewis").split(",")
 
 def speak(job):
-    import sherpa_onnx as so, soundfile as sf
-    lexfile, items = job
+    import numpy as np, sherpa_onnx as so, soundfile as sf
+    from scipy.signal import resample
+    lexfile, bank, slots, items = job
     tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(kokoro=so.OfflineTtsKokoroModelConfig(
-        model=f"{D}/model.onnx", voices=f"{D}/voices.bin", tokens=f"{D}/tokens.txt", data_dir=f"{D}/espeak-ng-data",
+        model=f"{D}/model.onnx", voices=bank, tokens=f"{D}/tokens.txt", data_dir=f"{D}/espeak-ng-data",
         dict_dir=f"{D}/dict", lexicon=lexfile), num_threads=1), max_num_sentences=1))
-    for path, text, voice, v in items:
-        a = tts.generate(text, sid=VOICES.index(voice), speed=v); sf.write(path, a.samples, a.sample_rate, subtype="FLOAT")
+    for path, text, voice, v, pitch in items:
+        a = tts.generate(text, sid=slots[voice], speed=v / pitch); x = np.array(a.samples, np.float32)
+        sf.write(path, x if pitch == 1 else resample(x, int(len(x) / pitch)), a.sample_rate, subtype="FLOAT")
 
 def main():
     import numpy as np, soundfile as sf
@@ -42,11 +45,13 @@ def main():
     split = lambda s: re.split(r"(?<=[.!?])\s+", s.strip())
     def key(l, s):
         v = S["voices"][l["who"]]; sp = v["speed"] * l.get("speed", 1)
-        return f"{EP}/build/voice/" + hashlib.sha1(json.dumps([s, v["voice"], round(sp, 4), extra]).encode()).hexdigest()[:16] + ".wav", s, v["voice"], sp
+        return f"{EP}/build/voice/" + hashlib.sha1(json.dumps([s, v["voice"], round(sp, 4), extra] + ([v["pitch"]] if "pitch" in v else [])).encode()).hexdigest()[:16] + ".wav", s, json.dumps(v["voice"]), sp, v.get("pitch", 1)
     jobs = {k[0]: k for l in S["lines"] for s in split(l["say"]) if not os.path.exists((k := key(l, s))[0])}
     if jobs:
-        todo = sorted(jobs.values(), key=lambda j: -len(j[1])); n = min(4, os.cpu_count() or 1, len(todo))
-        with ProcessPoolExecutor(n) as ex: list(ex.map(speak, [(lexfile, todo[k::n]) for k in range(n)]))
+        raw = np.fromfile(f"{D}/voices.bin", np.float32).reshape(-1, 510, 256); bank = raw.copy(); slots = {}      # every speaker gets a slot; mixes are weighted sums
+        for n_, v in enumerate(S["voices"].values()): m = v["voice"] if isinstance(v["voice"], dict) else {v["voice"]: 1}; bank[n_] = sum(w * raw[VOICES.index(k)] for k, w in m.items()); slots[json.dumps(v["voice"])] = n_
+        bank.tofile(f"{EP}/build/voices.bin"); todo = sorted(jobs.values(), key=lambda j: -len(j[1])); n = min(4, os.cpu_count() or 1, len(todo))
+        with ProcessPoolExecutor(n) as ex: list(ex.map(speak, [(lexfile, f"{EP}/build/voices.bin", slots, todo[k::n]) for k in range(n)]))
     sr, out, t, lines = 24000, [], 0.0, []
     lv = {}
     for l in S["lines"]:                                   # same loudness for every speaker
