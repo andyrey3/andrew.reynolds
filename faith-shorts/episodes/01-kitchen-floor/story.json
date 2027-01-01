@@ -1,0 +1,580 @@
+{
+ "slug": "does-god-leave-when-youre-depressed",
+ "voices": {
+  "NOAH": {
+   "voice": "am_puck",
+   "speed": 0.98
+  },
+  "JESUS": {
+   "voice": "am_michael",
+   "speed": 0.96
+  }
+ },
+ "gap": 0.42,
+ "tail": 13.0,
+ "lexicon": {},
+ "title": [
+  "Does God leave",
+  "when you're depressed?"
+ ],
+ "lines": [
+  {
+   "id": "here",
+   "who": "NOAH",
+   "shot": "wide",
+   "pause": 0.5,
+   "say": "God? Are You even still here?"
+  },
+  {
+   "id": "yep",
+   "who": "JESUS",
+   "shot": "jesus",
+   "pause": 1.0,
+   "say": "Yep."
+  },
+  {
+   "id": "howlong",
+   "who": "NOAH",
+   "shot": "noah",
+   "pause": 0.7,
+   "say": "How long have You been sitting there?"
+  },
+  {
+   "id": "milk",
+   "who": "JESUS",
+   "shot": "jesus",
+   "say": "The whole time. You're out of milk."
+  },
+  {
+   "id": "weeks",
+   "who": "NOAH",
+   "shot": "noah",
+   "pause": 0.7,
+   "say": "I haven't prayed in weeks."
+  },
+  {
+   "id": "stayed",
+   "who": "JESUS",
+   "shot": "jesus",
+   "say": "I know. I stayed anyway."
+  },
+  {
+   "id": "broken",
+   "who": "NOAH",
+   "shot": "noah",
+   "pause": 0.6,
+   "say": "I can't even get off this floor. Maybe my faith is just broken."
+  },
+  {
+   "id": "elijah",
+   "who": "JESUS",
+   "shot": "jesus",
+   "pause": 0.6,
+   "say": "You know Elijah? He called down fire from heaven.",
+   "cuts": [
+    [
+     "called",
+     "fire"
+    ]
+   ]
+  },
+  {
+   "id": "enough",
+   "who": "JESUS",
+   "shot": "tree",
+   "pause": 0.35,
+   "say": "Next chapter, he's under a tree telling God, I've had enough.",
+   "show": "Next chapter, he's under a tree telling God, \"I've had enough.\""
+  },
+  {
+   "id": "yell",
+   "who": "NOAH",
+   "shot": "noah",
+   "say": "So God yelled at him?"
+  },
+  {
+   "id": "snack",
+   "who": "JESUS",
+   "shot": "snack",
+   "say": "God gave him a nap and a snack."
+  },
+  {
+   "id": "twice",
+   "who": "JESUS",
+   "shot": "jesus",
+   "pause": 0.7,
+   "say": "Twice."
+  },
+  {
+   "id": "bible",
+   "who": "NOAH",
+   "shot": "noah",
+   "say": "That's in the Bible?"
+  },
+  {
+   "id": "journey",
+   "who": "JESUS",
+   "shot": "jesus",
+   "say": "First Kings nineteen. No lecture. Just, the journey is too much for you.",
+   "cuts": [
+    [
+     "just",
+     "bread"
+    ]
+   ],
+   "show": "First Kings nineteen. No lecture. Just, \"the journey is too much for you.\""
+  },
+  {
+   "id": "toss",
+   "who": "NOAH",
+   "shot": "reach",
+   "pause": 0.9,
+   "say": "Don't bother. That plant's done. Just toss it."
+  },
+  {
+   "id": "bent",
+   "who": "JESUS",
+   "shot": "splint",
+   "pause": 0.8,
+   "say": "I don't throw away bent things."
+  },
+  {
+   "id": "toomuch",
+   "who": "NOAH",
+   "shot": "tear",
+   "pause": 1.3,
+   "say": "I feel like I'm too much for people."
+  },
+  {
+   "id": "worst",
+   "who": "JESUS",
+   "shot": "jesus",
+   "pause": 0.8,
+   "say": "The worst night of My life, I asked My friends to stay up with Me."
+  },
+  {
+   "id": "didthey",
+   "who": "NOAH",
+   "shot": "noah",
+   "say": "Did they?"
+  },
+  {
+   "id": "asleep",
+   "who": "JESUS",
+   "shot": "friends",
+   "pause": 0.5,
+   "say": "Fell asleep. Three times."
+  },
+  {
+   "id": "ask",
+   "who": "JESUS",
+   "shot": "jesus",
+   "pause": 0.6,
+   "say": "I still asked. So ask."
+  },
+  {
+   "id": "nobody",
+   "who": "NOAH",
+   "shot": "noah",
+   "pause": 0.6,
+   "say": "It's three in the morning. Nobody's awake."
+  },
+  {
+   "id": "sam",
+   "who": "JESUS",
+   "shot": "jesus",
+   "say": "Sam is. I've been bugging him for an hour."
+  },
+  {
+   "id": "youup",
+   "who": "NOAH",
+   "shot": "phone",
+   "pause": 1.3,
+   "say": "He says, you up?",
+   "lead": 1.0,
+   "show": "He says, \"you up?\""
+  },
+  {
+   "id": "what",
+   "who": "NOAH",
+   "shot": "noah",
+   "pause": 0.5,
+   "say": "What do I even say?"
+  },
+  {
+   "id": "try",
+   "who": "JESUS",
+   "shot": "jesus",
+   "say": "Try, not really. Can you call me?",
+   "cuts": [
+    [
+     "not",
+     "typing"
+    ]
+   ],
+   "show": "Try, \"not really. Can you call me?\""
+  },
+  {
+   "id": "tuesday",
+   "who": "JESUS",
+   "shot": "two",
+   "pause": 0.5,
+   "say": "And keep Tuesday with the counselor."
+  },
+  {
+   "id": "okay",
+   "who": "NOAH",
+   "shot": "noah",
+   "say": "You're okay with that?"
+  },
+  {
+   "id": "doctor",
+   "who": "JESUS",
+   "shot": "jesus",
+   "say": "One of My best guys was a doctor."
+  },
+  {
+   "id": "hey",
+   "who": "NOAH",
+   "shot": "ring",
+   "pause": 1.5,
+   "say": "Hey, man. No. Not really.",
+   "lead": 1.2,
+   "cuts": [
+    [
+     "hey",
+     "call"
+    ]
+   ]
+  },
+  {
+   "id": "bringmilk",
+   "who": "JESUS",
+   "shot": "jesus",
+   "pause": 0.7,
+   "say": "Tell him to bring milk."
+  }
+ ],
+ "clock": "3:41 AM",
+ "verse": {
+  "text": [
+   "The LORD is *close*",
+   "to the brokenhearted",
+   "and saves those who",
+   "are crushed in spirit."
+  ],
+  "ref": "PSALM 34:18 NIV"
+ },
+ "send": [
+  "Send this to someone",
+  "who's *awake right now*"
+ ],
+ "help": [
+  "You are not a burden.",
+  "*Tell someone tonight.*",
+  "In the US, call or text",
+  "988",
+  "free, 24/7",
+  "Outside the US: findahelpline.com"
+ ],
+ "music": {
+  "db": -25,
+  "lift": [
+   "hey",
+   "cut"
+  ]
+ },
+ "places": [
+  [
+   "*",
+   "room",
+   -50
+  ],
+  [
+   "fire",
+   "wind",
+   -40
+  ],
+  [
+   "tree",
+   "wind",
+   -38
+  ],
+  [
+   "snack",
+   "wind",
+   -38
+  ],
+  [
+   "bread",
+   "wind",
+   -38
+  ],
+  [
+   "friends",
+   "crickets",
+   -38
+  ],
+  [
+   "call",
+   "birds",
+   -40
+  ],
+  [
+   "end",
+   "birds",
+   -36
+  ]
+ ],
+ "sfx": [
+  [
+   "crunch",
+   "here",
+   "start",
+   0.25,
+   -22,
+   {
+    "count": 3,
+    "step": 0.5
+   }
+  ],
+  [
+   "clink",
+   "yep",
+   "start",
+   -0.45,
+   -24
+  ],
+  [
+   "crunch",
+   "milk",
+   "end",
+   -0.05,
+   -20
+  ],
+  [
+   "whoosh",
+   "elijah",
+   "called",
+   -0.3,
+   -20
+  ],
+  [
+   "fire",
+   "elijah",
+   "called",
+   0.15,
+   -17,
+   {
+    "dur": 2.3
+   }
+  ],
+  [
+   "whoosh",
+   "enough",
+   "cut",
+   -0.25,
+   -22
+  ],
+  [
+   "snore",
+   "snack",
+   "cut",
+   -0.55,
+   -27,
+   {
+    "dur": 1.2,
+    "pitch": 1.1
+   }
+  ],
+  [
+   "pop",
+   "snack",
+   "end",
+   0.12,
+   -20
+  ],
+  [
+   "pop",
+   "snack",
+   "end",
+   0.26,
+   -20,
+   {
+    "pitch": 1.25
+   }
+  ],
+  [
+   "pop",
+   "twice",
+   "start",
+   -0.1,
+   -20,
+   {
+    "pitch": 1.1
+   }
+  ],
+  [
+   "rustle",
+   "toss",
+   "cut",
+   0.3,
+   -24
+  ],
+  [
+   "rustle",
+   "bent",
+   "start",
+   -0.4,
+   -22
+  ],
+  [
+   "rustle",
+   "bent",
+   "start",
+   0.5,
+   -24,
+   {
+    "dur": 0.3
+   }
+  ],
+  [
+   "sparkle",
+   "bent",
+   "bent",
+   0.25,
+   -23
+  ],
+  [
+   "whoosh",
+   "asleep",
+   "cut",
+   -0.25,
+   -22
+  ],
+  [
+   "snore",
+   "asleep",
+   "cut",
+   0.1,
+   -17,
+   {
+    "dur": 1.5,
+    "pitch": 0.85
+   }
+  ],
+  [
+   "snore",
+   "asleep",
+   "cut",
+   1.3,
+   -18,
+   {
+    "dur": 1.3,
+    "pitch": 1.25
+   }
+  ],
+  [
+   "crunch",
+   "sam",
+   "end",
+   0.1,
+   -21
+  ],
+  [
+   "buzz",
+   "youup",
+   "cut",
+   0.02,
+   -15
+  ],
+  [
+   "chime",
+   "youup",
+   "cut",
+   0.05,
+   -19
+  ],
+  [
+   "tap",
+   "try",
+   "not",
+   0.0,
+   -25,
+   {
+    "count": 16,
+    "step": 0.085
+   }
+  ],
+  [
+   "send",
+   "try",
+   "end",
+   -0.2,
+   -18
+  ],
+  [
+   "buzz",
+   "hey",
+   "cut",
+   0.02,
+   -17
+  ],
+  [
+   "buzz",
+   "hey",
+   "cut",
+   0.6,
+   -17
+  ],
+  [
+   "ring",
+   "hey",
+   "cut",
+   0.02,
+   -22,
+   {
+    "dur": 1.0
+   }
+  ],
+  [
+   "clink",
+   "bringmilk",
+   "start",
+   -0.3,
+   -20
+  ],
+  [
+   "crunch",
+   "end",
+   "start",
+   2.4,
+   -24,
+   {
+    "count": 3,
+    "step": 0.45
+   }
+  ],
+  [
+   "sparkle",
+   "end",
+   "start",
+   0.4,
+   -25
+  ],
+  [
+   "whoosh",
+   "end",
+   "start",
+   5.2,
+   -22
+  ],
+  [
+   "send",
+   "end",
+   "start",
+   5.9,
+   -22
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Faith shorts</title>
+<style>
+  @font-face { font-family: Pix; font-weight: 600; src: url(node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-600-normal.woff2) format("woff2"); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; font-family: Pix; font-weight: 600; font-variant-ligatures: none; color: #fff; text-align: center; }
+  #stage > * { position: absolute; left: 0; right: 0; }
+  #c { inset: 0; width: 720px; height: 1280px; }
+  #haze { inset: 0; mix-blend-mode: screen; }
+  #vig { inset: 0; background: radial-gradient(ellipse 78% 72% at 50% 46%, transparent 56%, rgba(8,4,20,.5) 100%); }
+  .ink { -webkit-text-stroke: 11px #0c0a14; paint-order: stroke fill; }
+  #clock { top: 96px; font-size: 30px; letter-spacing: 3px; } #clock { left: 50% !important; right: auto !important; margin-left: -110px; width: 220px; padding: 12px 0; border-radius: 30px; background: rgba(14,10,26,.72); }
+  #title { top: 182px; font-size: 53px; line-height: 1.26; } #title .b { color: #ffcf5c; }
+  #who { top: 905px; font-size: 24px; letter-spacing: 7px; -webkit-text-stroke-width: 8px; }
+  #cap { top: 938px; font-size: 41px; line-height: 1.26; padding: 0 44px; text-wrap: balance; } #cap i { visibility: hidden; font-style: normal; }
+  #verse { top: 96px; font-size: 52px; line-height: 1.3; padding: 0 50px; } #verse .b { color: #ffcf5c; } #verse .ref { font-size: 27px; letter-spacing: 5px; margin-top: 16px; -webkit-text-stroke-width: 8px; }
+  #send { top: 150px; font-size: 55px; line-height: 1.28; } #send .b { color: #ffcf5c; } #send svg { width: 92px; margin-top: 18px; }
+  #help { top: 0; bottom: 0; background: rgba(10,7,22,.66); } #help div { position: absolute; left: 0; right: 0; } #help .b { color: #ffcf5c; } #help .big { font-size: 170px; line-height: 1.1; color: #ffcf5c; }
+  #zzz span { position: absolute; font-family: 'Arial Black', Arial, 'Liberation Sans', sans-serif; font-weight: 900; font-size: 54px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"><canvas id="c" width="720" height="1280"></canvas><div id="haze"></div><div id="vig"></div><div id="zzz" class="ink"></div><div id="clock"></div><div id="title" class="ink"></div><div id="who" class="ink"></div><div id="cap" class="ink"></div><div id="verse" class="ink"></div><div id="send" class="ink"></div><div id="help" class="ink"></div></div>
+<script type="module">const ep = new URLSearchParams(location.search).get('ep'); window.EP = ep; await document.fonts.load('600 40px Pix'); await import(`./episodes/${ep}/scene.js`);</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "faith-shorts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Short dialogue videos: real struggles, a seat next to Jesus, one verse. Rendered in code.",
+  "type": "module",
+  "scripts": { "voice": "python3 audio/narrate.py", "render": "./render-all.sh", "mix": "python3 audio/mix.py" },
+  "dependencies": { "@fontsource/pixelify-sans": "^5.1.0", "three": "^0.170.0" }
+}
